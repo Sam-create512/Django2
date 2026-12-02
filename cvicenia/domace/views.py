@@ -1,8 +1,6 @@
 from django.shortcuts import render
-
-def index_domace(request):
-    text = "Toto je moja stranka s domacimi ulohami."
-    return render(request, "domace/index.html", {"text": text})
+def du_index(request):
+    return render(request, "domace/du_index.html")
 
 def du2_vizitka(request):
     data = {
@@ -15,6 +13,7 @@ def du2_vizitka(request):
 
 def du3_teplota(request):
     teplota = None
+    jednotka = None
     if request.method == "POST":
         teplotaIn = float(request.POST["teplotaIn"])
         if request.POST["jednotka"] == "C":

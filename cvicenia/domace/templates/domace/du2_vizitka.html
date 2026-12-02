@@ -1,11 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vizitka</title>
-</head>
-<body>
+{% extends "ulohy/base.html" %}
+{% block titulok %}Vizitka{% endblock %}
+
+{% block obsah %}
     <p>Meno: {{ meno }}</p>
     <p>Trieda: {{ trieda }}</p>
     <p>Vek: {{ vek }}</p>
@@ -22,5 +18,4 @@
             <li>Žiadne záľuby</li>
         {% endfor %}
     </ol>
-</body>
-</html>
+{% endblock %}

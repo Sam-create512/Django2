@@ -1,20 +1,21 @@
-<h1>Teplota</h1>
+{% extends "ulohy/base.html" %}
+{% block titulok %}Prevod teploty{% endblock %}
 
-<form method="post">
+{% block obsah %}
+<form method="post" class="d-flex align-items-center gap-2">
     {% csrf_token %}
     <input type="number" name="teplotaIn" required step="any">
-    <select name="jednotka" required>
+    <select name="jednotka" required class="form-select" style="width: auto; display: inline-block;">
         <option value="F">°C -> °F</option>
         <option value="C">°F -> °C</option>
     </select>
-    <button type="submit">Prepočítať</button>
+    <button class="btn btn-primary" type="submit">Vypočítať</button>
 </form>
 
 {% if teplota is not None %}
-    {% if jednotka == "F" %}
-        <p>Teplota je {{ teplota }} °F</p>
-    {% elif jednotka == "C" %}
-        <p>Teplota je {{ teplota }} °C</p>
-
-    {% endif %}
+        <div class="alert alert-primary mt-3" role="alert">
+            <p class="mb-0">Teplota je {{ teplota }} °{{ jednotka}}</p>
+        </div>
 {% endif %}
+
+{% endblock %}

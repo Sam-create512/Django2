@@ -6,18 +6,29 @@
 <h1>Kalkulacka</h1>
 <form method="post">
     {% csrf_token %}
-    <input type="number" name="cislo1" required>
+    <input type="number" step="any" name="cislo1" required>
     <select name="operacia" required>
         <option value="+">+</option>
         <option value="-">-</option>
         <option value="*">*</option>
         <option value="/">/</option>
+        <option value="%">%</option>
+        <option value="**">**</option>
+        <option value="//">//</option>
     </select>
-    <input type="number" name="cislo2" required>
+    <input type="number" step="any" name="cislo2" required>
     <button type="submit">Vypočítať</button>
 </form>
 
 {% if vysledok is not None %}
-    <p>Výsledok: {{ vysledok }}</p>
+    {% if vysledok == "Chyba: Delenie nulou nie je povolené." %}
+        <div class="alert alert-danger mt-2" role="alert">
+            {{ vysledok }}
+        </div>
+    {% else %}
+        <div class="alert alert-success mt-2" role="alert">
+            Výsledok: {{ vysledok }}
+        </div>
+    {% endif %}
 {% endif %}
 {% endblock %}

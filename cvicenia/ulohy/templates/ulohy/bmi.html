@@ -1,0 +1,80 @@
+{% extends "ulohy/base.html" %}
+
+{% block titulok %}BMI kalkulacka{% endblock %}
+
+{% block obsah %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body p-4 p-md-5">
+                    <h1 class="h3 fw-bold text-center mb-2">BMI kalkulacka</h1>
+                    <p class="text-muted text-center small mb-4">
+                        Zadajte svoju výšku a hmotnosť pre výpočet indexu telesnej hmotnosti.
+                    </p>
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label for="id_vyska" class="form-label fw-medium">Výška (cm)</label>
+                            <input
+                                id="id_vyska"
+                                type="number"
+                                step="any"
+                                name="vyska"
+                                class="form-control form-control-lg"
+                                placeholder="napr. 175"
+                                required
+                            >
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="id_hmotnost" class="form-label fw-medium">Hmotnosť (kg)</label>
+                            <input
+                                id="id_hmotnost"
+                                type="number"
+                                step="any"
+                                name="hmotnost"
+                                class="form-control form-control-lg"
+                                placeholder="napr. 70"
+                                required
+                            >
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-3">
+                                Vypočítať
+                            </button>
+                        </div>
+                    </form>
+
+                    {% if bmi is not None %}
+                        {% if bmi < 18.5 %}
+                            <div class="alert alert-warning mt-4 mb-0 rounded-3 text-center" role="alert">
+                                <div class="fw-semibold">BMI: {{ bmi }}</div>
+                                <div class="small">podváha</div>
+                            </div>
+                        {% elif bmi < 25 %}
+                            <div class="alert alert-success mt-4 mb-0 rounded-3 text-center" role="alert">
+                                <div class="fw-semibold">BMI: {{ bmi }}</div>
+                                <div class="small">normálna hmotnosť</div>
+                            </div>
+                        {% elif bmi < 30 %}
+                            <div class="alert alert-warning mt-4 mb-0 rounded-3 text-center" role="alert">
+                                <div class="fw-semibold">BMI: {{ bmi }}</div>
+                                <div class="small">nadváha</div>
+                            </div>
+                        {% else %}
+                            <div class="alert alert-danger mt-4 mb-0 rounded-3 text-center" role="alert">
+                                <div class="fw-semibold">BMI: {{ bmi }}</div>
+                                <div class="small">obezita</div>
+                            </div>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

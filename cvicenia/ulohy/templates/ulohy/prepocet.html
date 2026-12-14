@@ -1,0 +1,17 @@
+{% extends "ulohy/base.html" %}
+
+{% block titulok %}Prevod času{% endblock %}
+
+{% block obsah %}
+<h1>Prevod času</h1>
+<form method="post">
+    {% csrf_token %}
+    <label for="id_cas">Zadajte čas v sekundách:</label>
+    <input type="number" name="cas" id="id_cas" required>
+    <button type="submit">Prepočítať</button>
+</form>
+
+{% if vysledok is not None %}
+    <p>Výsledok: {{ vysledok }} hodín</p>
+{% endif %}
+{% endblock %}

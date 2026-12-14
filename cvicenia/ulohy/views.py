@@ -53,6 +53,18 @@ def kalkulacka(request):
                 vysledok = cislo1 / cislo2
             else:
                 vysledok = "Chyba: Delenie nulou nie je povolené."
+        elif operacia == "%":
+            if cislo2 != 0:
+                vysledok = cislo1 % cislo2
+            else:
+                vysledok = "Chyba: Delenie nulou nie je povolené."
+        elif operacia == "**":
+            vysledok = cislo1 ** cislo2
+        elif operacia == "//":
+            if cislo2 != 0:
+                vysledok = cislo1 // cislo2
+            else:
+                vysledok = "Chyba: Delenie nulou nie je povolené."
 
     return render(request, "ulohy/kalkulacka.html", {"vysledok": vysledok})
 
@@ -77,3 +89,33 @@ def vek(request):
 def index(request):
     return render(request, "ulohy/index.html")
 
+def bmi(request):
+    bmi = None
+    if request.method == "POST":
+        if(float(request.POST["vyska"]) <= 0 or float(request.POST["hmotnost"]) <= 0):
+            bmi = "Chyba: Zadajte výšku a hmotnosť."
+        else:
+            vyska = float(request.POST["vyska"]) / 100
+            hmotnost = float(request.POST["hmotnost"])
+            bmi = round(hmotnost / (vyska ** 2), 2)
+    return render(request, "ulohy/bmi.html", {"bmi": bmi})
+
+def prepocet(request):
+    vysledok = None
+
+    if request.method == "POST":
+        try:
+            cas = float(request.POST.get("cas", ""))
+            if cas > 0:
+                celkove_sekundy = int(round(cas))
+                hodiny = celkove_sekundy // 3600
+                zostatok = celkove_sekundy % 3600
+                minuty = zostatok // 60
+                sekundy = zostatok % 60
+
+                vysledok = f"{hodiny} hod {minuty} min {sekundy} sek"
+        except ValueError:
+            vysledok = "Zadajte platné číslo."
+
+    return render(request, "ulohy/prepocet.html", {"vysledok": vysledok})
+            
